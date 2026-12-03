@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สมุดภาพสื่อสารพร้อมเสียง (AAC Board)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Prompt -->
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- QRCode.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: #f0f4f8;
+      user-select: none;
+    }
+    .card-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .card-btn:active {
+      transform: scale(0.95);
+    }
+    /* ซ่อน Scrollbar แนวนอน */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #qr-print-area, #qr-print-area * { visibility: visible; }
+      #qr-print-area {
+        position: fixed;
+        left: 0; top: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body class="pb-32">
+
+  <!-- Header -->
+  <header class="bg-blue-600 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🗣️</span>
+        <h1 class="text-lg md:text-xl font-bold">สมุดภาพสื่อสารพร้อมเสียง</h1>
+      </div>
+      
+      <div class="flex items-center gap-2">
+        <!-- ปุ่มกระดิ่งฉุกเฉิน -->
+        <button onclick="triggerEmergency()" class="bg-red-500 hover:bg-red-600 active:scale-95 text-white font-semibold px-3 py-1.5 rounded-full text-sm shadow flex items-center gap-1">
+          <span>🔔</span> ขอความช่วยเหลือ
+        </button>
+        <!-- ปุ่มเพิ่มการ์ดใหม่ -->
+        <button onclick="openAddModal()" class="bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-semibold px-3 py-1.5 rounded-full text-sm shadow flex items-center gap-1">
+          <span>➕</span> เพิ่มการ์ด/รูป
+        </button>
+        <!-- ปุ่มสร้าง QR Code -->
+        <button onclick="openQrModal()" class="bg-white text-blue-700 hover:bg-blue-50 active:scale-95 font-semibold px-3 py-1.5 rounded-full text-sm shadow flex items-center gap-1">
+          <span>📱</span> QR Code
+        </button>
+      </div>
+    </div>
+
+    <!-- แถบควบคุมโหมดและความเร็วเสียง -->
+    <div class="bg-blue-700 px-4 py-2 text-sm">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class
